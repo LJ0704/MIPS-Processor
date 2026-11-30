@@ -1,0 +1,209 @@
+================================================================================
+MIPS-Processor : Testbench and Timing-Constraint Change Summary
+Date: November 29, 2026
+================================================================================
+
+This file summarizes (1) the timing-constraint fix and (2) the testbenches that
+were added/verified for the 32-bit single-cycle MIPS processor project.
+
+No RTL design files were modified as part of these changes.
+
+
+================================================================================
+PART 1 - TIMING CONSTRAINT CHANGES
+================================================================================
+
+1.1 New file created
+--------------------
+    MIPS-Processor.sdc   (project root)
+
+    Why:
+    There was no user SDC file, so Quartus/TimeQuest used its default script
+    (qsta_default_script.tcl) and assigned a bogus 1.000 ns (1 GHz) period to
+    BOTH clocks. This produced large negative slack that was not real.
+    (The generated file MIPS-Processor.out.sdc is only an OUTPUT and should
+    not be edited.)
+
+1.2 Contents of MIPS-Processor.sdc
+----------------------------------
+    create_clock -name CLOCK_50 -period 20.000 -waveform {0.000 10.000} \
+        [get_ports {CLOCK_50}]
+
+    create_clock -name clk_out -period 2000000.000 \
+        [get_registers {clock_divider:divider|clk_out}]
+
+    set_clock_groups -asynchronous \
+        -group [get_clocks {CLOCK_50}] -group [get_clocks {clk_out}]
+
+    set_false_path -from [get_ports {KEY[*] SW[*]}]
+    set_false_path -to   [get_ports {LEDR[*] HEX0[*] HEX1[*] HEX2[*] HEX3[*] \
+                                      HEX4[*] HEX5[*]}]
+
+    derive_clock_uncertainty
+
+1.3 Notes on the constraint values
+----------------------------------
+    * CLOCK_50 : 50 MHz board oscillator -> 20 ns period.
+    * clk_out  : real period is 1.0 s (see frequency note below).
+                 TimeQuest stores time in 32-bit picoseconds, so periods
+                 above ~2.147 ms cannot be represented. The constraint uses
+                 2 ms (500 Hz), which is CONSERVATIVE (much faster than the
+                 real clock). If timing passes at 2 ms, it is guaranteed to
+                 pass at the real 1 s period.
+    * The two clocks are declared asynchronous because the processor runs
+      entirely inside the clk_out domain and no data crosses between domains.
+    * KEY/SW (buttons/switches) and LEDR/HEX outputs are human-interfaced and
+      set as false paths.
+    * derive_clock_uncertainty applies the standard clock uncertainty margins.
+
+1.4 Project file cleanup (MIPS-Processor.qsf)
+---------------------------------------------
+    Removed 13 testbench entries that had been added as DESIGN (synthesis)
+    files, e.g.:
+        set_global_assignment -name VERILOG_FILE rtl/mips_processor_tb.v
+        set_global_assignment -name VERILOG_FILE rtl/core/adder_tb.v
+        ... (all *_tb.v files) ...
+    Testbenches must not be synthesized. The NativeLink simulation entry
+    (EDA_TEST_BENCH_NAME adder_testbench) was kept for ModelSim simulation.
+
+1.5 Timing results (quartus_sta, after the fix)
+-----------------------------------------------
+    Check                         Slow 85C    Slow 0C     Fast 0C
+    ----------------------------  ---------   ---------   ---------
+    Setup CLOCK_50                 +15.239     +15.602     +17.916
+    Setup clk_out              +1,999,979  +1,999,981  +1,999,991
+    Hold  CLOCK_50                  +0.425      +0.392      +0.169
+    Hold  clk_out                   +1.150      +1.065      +0.442
+    Min Pulse Width CLOCK_50        +9.637      +9.649      +9.329
+    Min Pulse Width clk_out     +999,999.7  +999,999.7  +999,999.7
+
+    All TNS = 0.000.  0 violated paths.
+    Quartus reports: "Design is fully constrained for setup requirements"
+    and "Design is fully constrained for hold requirements."
+
+1.6 Before vs. after (the original false failures)
+--------------------------------------------------
+    Original (default 1 ns clocks):
+        Setup clk_out     slack -19.568   TNS -127924.789
+        Setup CLOCK_50    slack  -3.761   TNS     -70.037
+        MinPW CLOCK_50    slack  -3.000   TNS     -39.478
+        MinPW clk_out     slack  -1.403   TNS  -12274.847
+
+
+================================================================================
+PART 2 - TESTBENCHES ADDED
+================================================================================
+
+All testbenches below compile with ModelSim (vlog, 0 errors / 0 warnings) and
+pass (vsim, 0 errors). Locations are relative to the project root.
+
+    #   File                                         Coverage
+    --  -------------------------------------------  ------------------------------
+    1   rtl/core/adder_tb.v                          adder: zero, normal, overflow/wrap
+    2   rtl/core/mux_tb.v                            2:1 mux: sel=0 and sel=1
+    3   rtl/core/sign_extension_tb.v                  sign-extend positive/negative
+    4   rtl/core/clock_divider_tb.v                   reset hold + divider period
+    5   rtl/core/pc_tb.v                              reset->0, load next_pc, hold
+    6   rtl/core/control_tb.v                         main decoder, all opcodes + default
+    7   rtl/core/alu_control_tb.v                     aluop/funct combos + defaults
+    8   rtl/core/data_memory_tb.v                     write/read, WE=0, word addressing
+    9   rtl/core/instruction_memory_tb.v              fetch by address, word addressing
+    10  rtl/core/seven_seg_tb.v                       all 16 hex digits
+    11  rtl/mips_processor_tb.v                       full processor integration
+
+Existing testbenches (unchanged, re-run OK):
+    rtl/core/alu_tb.v
+    rtl/core/datapath_tb.v
+    rtl/core/register_file_tb.v
+
+Total testbenches: 14 (all modules except board_top_file, which is verified
+on hardware).
+
+
+2.1 Testbench details
+---------------------
+1) adder_tb.v
+   6 checks: 0+0, 5+3, 1,000,000+2,000,000, 0x7FFFFFFF+1 (overflow),
+   0xFFFFFFFF+1 (wrap to 0), 0xFFFFFFFF+0xFFFFFFFF.           -> 6/6 PASS
+
+2) mux_tb.v
+   6 checks covering sel=0/1 with mixed address/data patterns. -> 6/6 PASS
+
+3) sign_extension_tb.v
+   7 checks: 0x0000, 0x0005, 0x7FFF, 0x1234, 0x8000, 0xFFFF, 0xFFFB.
+                                                               -> 7/7 PASS
+
+4) clock_divider_tb.v
+   Uses DIV=4 override. Checks clk_out held low during reset and a
+   generated period of 80 ns.                       -> reset + 3/3 PASS
+
+5) pc_tb.v
+   Checks pc=0 during reset, loads next_pc after reset release, and holds
+   its value between clock edges.                            -> 6/6 PASS
+
+6) control_tb.v
+   Checks all control outputs for R-type, ADDI, J, LW, SW, BEQ, BNE, and an
+   invalid opcode default.                                   -> 8/8 PASS
+
+7) alu_control_tb.v
+   Checks aluop=00/01/10/11, R-type funct codes (add, sub, and, or, slt,
+   xor), and default cases.                                -> 12/12 PASS
+
+8) data_memory_tb.v
+   Writes/reads two words, verifies WE=0 does not overwrite, verifies
+   word addressing via A[9:2], and an upper address (word 255). -> 8/8 PASS
+
+9) instruction_memory_tb.v
+   Injects known instructions and verifies fetch by address and word
+   addressing (A, A+2, A+3 map to the same word).            -> 6/6 PASS
+
+10) seven_seg_tb.v
+    Verifies the 7-segment pattern for hex 0..F.             -> 16/16 PASS
+
+11) mips_processor_tb.v
+    Loads a 25-instruction program via hierarchical memory injection and
+    exercises every supported instruction:
+        ADD, SUB, AND, OR, XOR, SLT, ADDI, LW, SW, BEQ, BNE, J
+    Verifies:
+        - 16 final register values
+        - data memory word 0 == 10 (SW then LW)
+        - final PC == 0x60 (self-loop after jump)
+        - BEQ taken, BEQ not-taken path, BNE not-taken, BNE taken
+        - J target, and that skipped instructions did not write
+                                                     -> 18/18 PASS
+
+
+================================================================================
+PART 3 - PROCESSOR CLOCK FREQUENCY
+================================================================================
+
+    Board oscillator (CLOCK_50) ........ 50 MHz (20 ns)
+    clock_divider DIV parameter ........ 25,000,000
+    clk_out toggle interval ............ 25,000,000 x 20 ns = 0.5 s
+    clk_out full period ................ 1.0 s  ->  1 Hz
+
+    => The processor executes at 1 Hz (one instruction per second).
+       This slow rate is intentional so results are visible on the
+       seven-segment displays / LEDs.
+
+    Note: the processor logic itself is capable of ~48-52 MHz Fmax
+    (clk_out domain, from the Fmax summary). The 1 Hz clock is only for
+    the hardware demonstration. The SDC's 2 ms clk_out constraint is a
+    conservative analysis value, not the actual operating frequency.
+
+
+================================================================================
+PART 4 - HOW TO RUN (ModelSim)
+================================================================================
+
+    vlib work
+    vlog rtl/**/*.v            (or the specific design + testbench files)
+    vsim -c -do "run -all; quit -f" <testbench_name>
+
+    Example:
+        vsim -c -do "run -all; quit -f" mips_processor_tb
+
+Note: instruction_memory.v uses $readmemh("test_program.mem", ...), so run
+the simulation from the project root (or copy test_program.mem next to the
+simulation working directory).
+================================================================================
