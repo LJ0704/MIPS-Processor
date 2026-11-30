@@ -9,15 +9,16 @@ module program_counter(
 	input wire [31:0] next_pc,
 	input wire reset,
 	input wire clk,
+	input wire ce,
 	output reg [31:0] pc
 );
 
-	//Update PC at evry poseedge of the clock
+	//Update PC at every posedge of the clock when the clock enable is high
 	always @(posedge clk)
 		begin 
 			if(reset)
 				pc <= 32'd0;
-			else
+			else if(ce)
 				pc <= next_pc; //retains the previous value of pc in between the clock edge
 				
 		end	

@@ -28,6 +28,7 @@ module register_file_tb;
         .wr_data(wr_data),
         .wr_add(wr_add),
         .clk(clk),
+        .ce(1'b1),
         .rd_data1(rd_data1),
         .rd_data2(rd_data2)
     );

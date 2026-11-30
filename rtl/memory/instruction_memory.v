@@ -15,7 +15,7 @@ module instruction_memory(
 		reg [31:0] memory [0:255]; // 1KB of instruction storage (256 * 32 / 8)
 		
 		initial begin
-			$readmemh("test_program.mem", memory);
+			$readmemh("game_program.mem", memory);
 		end
 		
 		assign RD = memory[A[9:2]];

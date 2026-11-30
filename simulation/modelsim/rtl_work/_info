@@ -75,10 +75,10 @@ R5
 R6
 R7
 valu_control
-R1
+!s110 1796012932
 !i10b 1
 !s100 i7c^9MLVg75UI^UGlF3A_3
-I^de:<diAD14j[=86GGf<^0
+I86H_a09efdF0FXYEbdETP3
 R2
 R0
 w1795756785
@@ -89,12 +89,30 @@ R3
 r1
 !s85 0
 31
-R8
+!s108 1796012932.000000
 !s107 C:/MIPS-Processor/rtl/core/alu_control.v|
-!s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+C:/MIPS-Processor/rtl/core|C:/MIPS-Processor/rtl/core/alu_control.v|
+!s90 -reportprogress|300|C:/MIPS-Processor/rtl/core/alu_control.v|
 !i113 1
-R5
-R6
+R7
+valu_control_tb
+!s110 1796013351
+!i10b 1
+!s100 QFB@=]5BkENNaahT>Hf9D3
+Iz_V[Ic:6?FP_3bQC46;Kd3
+R2
+R0
+w1796003545
+8C:/MIPS-Processor/rtl/core/alu_control_tb.v
+FC:/MIPS-Processor/rtl/core/alu_control_tb.v
+L0 3
+R3
+r1
+!s85 0
+31
+!s108 1796013351.000000
+!s107 C:/MIPS-Processor/rtl/core/alu_control_tb.v|
+!s90 -reportprogress|300|C:/MIPS-Processor/rtl/core/alu_control_tb.v|
+!i113 1
 R7
 vboard_top_file
 R1
@@ -161,6 +179,26 @@ R8
 !i113 1
 R5
 R6
+R7
+vcontrol_tb
+!s110 1796013683
+!i10b 1
+!s100 @c2N0a29SQIKRNU1F481j3
+IhPfL9j@jSdiHbo1H3]U4E2
+R2
+R0
+w1796003542
+8C:/MIPS-Processor/rtl/core/control_tb.v
+FC:/MIPS-Processor/rtl/core/control_tb.v
+L0 3
+R3
+r1
+!s85 0
+31
+!s108 1796013683.000000
+!s107 C:/MIPS-Processor/rtl/core/control_tb.v|
+!s90 -reportprogress|300|C:/MIPS-Processor/rtl/core/control_tb.v|
+!i113 1
 R7
 vdata_memory
 R9
@@ -229,13 +267,13 @@ R5
 R12
 R7
 vmips_processor
-R1
+!s110 1796014271
 !i10b 1
-!s100 ?6cn5WICV_cgX=63gB2ol1
-I@Cm2:5BI6fJ4^T[`gT<`T2
+!s100 KzEF2RnMl>Y=0Tdb<52Ye2
+I0]YH[hhzm=FdJJ[`9TY680
 R2
 R0
-w1795835763
+w1796013673
 8C:/MIPS-Processor/rtl/mips_processor.v
 FC:/MIPS-Processor/rtl/mips_processor.v
 L0 2
@@ -243,12 +281,30 @@ R3
 r1
 !s85 0
 31
-R8
+!s108 1796014271.000000
 !s107 C:/MIPS-Processor/rtl/mips_processor.v|
-!s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+C:/MIPS-Processor/rtl|C:/MIPS-Processor/rtl/mips_processor.v|
+!s90 -reportprogress|300|C:/MIPS-Processor/rtl/mips_processor.v|
 !i113 1
-R5
-!s92 -vlog01compat -work work +incdir+C:/MIPS-Processor/rtl
+R7
+vmips_processor_tb
+!s110 1796013868
+!i10b 1
+!s100 YX6HCQS_e3D@;K4QlbmA82
+IPjAbM^C`6Ij]`g3[MWeXz1
+R2
+R0
+w1796013754
+8C:/MIPS-Processor/rtl/mips_processor_tb.v
+FC:/MIPS-Processor/rtl/mips_processor_tb.v
+L0 3
+R3
+r1
+!s85 0
+31
+!s108 1796013868.000000
+!s107 C:/MIPS-Processor/rtl/mips_processor_tb.v|
+!s90 -reportprogress|300|C:/MIPS-Processor/rtl/mips_processor_tb.v|
+!i113 1
 R7
 vmux
 !s110 1795999285

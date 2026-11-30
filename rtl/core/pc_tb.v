@@ -13,6 +13,7 @@ module pc_tb;
         .next_pc(next_pc),
         .reset(reset),
         .clk(clk),
+        .ce(1'b1),
         .pc(pc)
     );
 

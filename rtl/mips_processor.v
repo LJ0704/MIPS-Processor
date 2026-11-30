@@ -2,6 +2,12 @@
 module mips_processor (
     input  wire        clk,
     input  wire        reset,
+    input  wire        ce,          // processor clock enable
+    input  wire [9:0]  sw,          // switch inputs (MMIO)
+    input  wire        btn,         // debounced button input (MMIO)
+    input  wire [31:0] counter,     // free-running counter (MMIO)
+    output wire [9:0]  ledr,        // LED output register (MMIO)
+    output wire [23:0] hex,         // seven-segment output register (MMIO)
     output wire [31:0] dbg_pc,
     output wire [31:0] dbg_aluout,
     output wire [31:0] dbg_instr,
@@ -28,7 +34,7 @@ module mips_processor (
     assign signimm = {{16{instr[15]}}, instr[15:0]};
 
     program_counter pc_reg (
-        .next_pc(next_pc), .reset(reset), .clk(clk), .pc(pc)
+        .next_pc(next_pc), .reset(reset), .clk(clk), .ce(ce), .pc(pc)
     );
 
     instruction_memory imem (
@@ -56,6 +62,7 @@ module mips_processor (
 
     datapath dp (
         .clk       (clk),
+        .ce        (ce),
         .instr     (instr),
         .regwrite  (regwrite),
         .regdst    (regdst),
@@ -70,7 +77,9 @@ module mips_processor (
     );
 
     data_memory dmem (
-        .clock(clk), .WE(memwrite), .WD(writedata), .A(aluout), .RD(readdata)
+        .clock(clk), .ce(ce), .WE(memwrite), .WD(writedata), .A(aluout),
+        .sw(sw), .btn(btn), .counter(counter),
+        .RD(readdata), .ledr(ledr), .hex(hex)
     );
 
     adder pc4_adder (

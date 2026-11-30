@@ -16,6 +16,7 @@ module register_file (
     input  wire [31:0] wr_data,
     input  wire [4:0]  wr_add,
     input  wire        clk,
+    input  wire        ce,
     output wire [31:0] rd_data1,
     output wire [31:0] rd_data2
 );
@@ -30,9 +31,9 @@ module register_file (
     assign rd_data2 = (rd_add2 == 5'd0)
                      ? 32'b0 : registers[rd_add2];
 
-    // Write port: synchronous
+    // Write port: synchronous, gated by the clock enable
     always @(posedge clk) begin
-        if (wr_en && (wr_add != 5'd0))
+        if (ce && wr_en && (wr_add != 5'd0))
             registers[wr_add] <= wr_data;
     end
 

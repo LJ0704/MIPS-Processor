@@ -27,6 +27,7 @@ module datapath_tb;
 
     datapath uut (
         .clk(clk),
+        .ce(1'b1),
         .instr(instr),
         .regwrite(regwrite),
         .regdst(regdst),

@@ -16,7 +16,7 @@ vlog -vlog01compat -work work +incdir+C:/MIPS-Processor/rtl {C:/MIPS-Processor/r
 vlog -vlog01compat -work work +incdir+C:/MIPS-Processor/rtl/core {C:/MIPS-Processor/rtl/core/datapath.v}
 vlog -vlog01compat -work work +incdir+C:/MIPS-Processor/rtl/core {C:/MIPS-Processor/rtl/core/alu_control.v}
 vlog -vlog01compat -work work +incdir+C:/MIPS-Processor/rtl/core {C:/MIPS-Processor/rtl/core/control.v}
-vlog -vlog01compat -work work +incdir+C:/MIPS-Processor/rtl/core {C:/MIPS-Processor/rtl/core/clock_divider.v}
+vlog -vlog01compat -work work +incdir+C:/MIPS-Processor/rtl/core {C:/MIPS-Processor/rtl/core/step_control.v}
 vlog -vlog01compat -work work +incdir+C:/MIPS-Processor/rtl/core {C:/MIPS-Processor/rtl/core/board_top_file.v}
 vlog -vlog01compat -work work +incdir+C:/MIPS-Processor/rtl/memory {C:/MIPS-Processor/rtl/memory/instruction_memory.v}
 

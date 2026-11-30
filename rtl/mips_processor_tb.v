@@ -7,12 +7,20 @@ module mips_processor_tb;
 
     wire [31:0] dbg_pc, dbg_aluout, dbg_instr, dbg_result;
     wire        dbg_zero, dbg_regwrite;
+    wire [9:0]  ledr;
+    wire [23:0] hex;
 
     integer errors;
 
     mips_processor uut (
         .clk(clk),
         .reset(reset),
+        .ce(1'b1),
+        .sw(10'd0),
+        .btn(1'b0),
+        .counter(32'd0),
+        .ledr(ledr),
+        .hex(hex),
         .dbg_pc(dbg_pc),
         .dbg_aluout(dbg_aluout),
         .dbg_instr(dbg_instr),

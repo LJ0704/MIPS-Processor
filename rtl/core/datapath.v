@@ -19,6 +19,7 @@
 
 module datapath (
     input  wire        clk,
+    input  wire        ce,
 
     // Current 32-bit instruction
     input  wire [31:0] instr,
@@ -78,6 +79,7 @@ module datapath (
         .wr_data  (result),
         .wr_add   (writereg),
         .clk      (clk),
+        .ce       (ce),
         .rd_data1 (rd1),
         .rd_data2 (rd2)
     );
