@@ -127,10 +127,10 @@ set_location_assignment PIN_F20 -to HEX4[6]
 set_location_assignment PIN_J20 -to HEX5[0]
 set_location_assignment PIN_K20 -to HEX5[1]
 set_location_assignment PIN_L18 -to HEX5[2]
-set_location_assignment PIN_L19 -to HEX5[3]
-set_location_assignment PIN_K19 -to HEX5[4]
-set_location_assignment PIN_K21 -to HEX5[5]
-set_location_assignment PIN_J21 -to HEX5[6]
+set_location_assignment PIN_N18 -to HEX5[3]
+set_location_assignment PIN_M20 -to HEX5[4]
+set_location_assignment PIN_N19 -to HEX5[5]
+set_location_assignment PIN_N20 -to HEX5[6]
 set_global_assignment -name EDA_SIMULATION_TOOL "ModelSim-Altera (Verilog)"
 set_global_assignment -name EDA_TIME_SCALE "1 ps" -section_id eda_simulation
 set_global_assignment -name EDA_OUTPUT_DATA_FORMAT "VERILOG HDL" -section_id eda_simulation
@@ -140,6 +140,23 @@ set_global_assignment -name EDA_TEST_BENCH_NAME adder_testbench -section_id eda_
 set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id adder_testbench
 set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME adder_tb -section_id adder_testbench
 set_global_assignment -name EDA_TEST_BENCH_FILE rtl/core/adder_tb.v -section_id adder_testbench
+set_global_assignment -name SDC_FILE "MIPS-Processor.sdc"
+set_global_assignment -name SDC_FILE "MIPS-Processor.out.sdc"
+set_global_assignment -name VERILOG_FILE rtl/core/sign_extension_tb.v
+set_global_assignment -name VERILOG_FILE rtl/core/seven_seg_tb.v
+set_global_assignment -name VERILOG_FILE rtl/core/register_file_tb.v
+set_global_assignment -name VERILOG_FILE rtl/core/pc_tb.v
+set_global_assignment -name VERILOG_FILE rtl/core/mux_tb.v
+set_global_assignment -name VERILOG_FILE rtl/core/instruction_memory_tb.v
+set_global_assignment -name VERILOG_FILE rtl/core/datapath_tb.v
+set_global_assignment -name VERILOG_FILE rtl/core/data_memory_tb.v
+set_global_assignment -name VERILOG_FILE rtl/core/control_tb.v
+set_global_assignment -name VERILOG_FILE rtl/core/clock_divider_tb.v
+set_global_assignment -name VERILOG_FILE rtl/core/alu_tb.v
+set_global_assignment -name VERILOG_FILE rtl/core/alu_control_tb.v
+set_global_assignment -name VERILOG_FILE rtl/core/adder_tb.v
+set_global_assignment -name VERILOG_FILE rtl/mips_processor_tb.v
+set_global_assignment -name VERILOG_FILE rtl/game_program_tb.v
 set_global_assignment -name VERILOG_FILE rtl/core/seven_seg.v
 set_global_assignment -name VERILOG_FILE rtl/memory/instruction_memory.v
 set_global_assignment -name VERILOG_FILE rtl/memory/data_memory.v
