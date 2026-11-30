@@ -14,7 +14,7 @@ module program_counter(
 );
 
 	//Update PC at every posedge of the clock when the clock enable is high
-	always @(posedge clk)
+	always @(posedge clk or posedge reset)
 		begin 
 			if(reset)
 				pc <= 32'd0;

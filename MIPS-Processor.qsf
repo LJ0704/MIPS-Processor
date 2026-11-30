@@ -141,7 +141,6 @@ set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id adder_testbe
 set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME adder_tb -section_id adder_testbench
 set_global_assignment -name EDA_TEST_BENCH_FILE rtl/core/adder_tb.v -section_id adder_testbench
 set_global_assignment -name SDC_FILE "MIPS-Processor.sdc"
-set_global_assignment -name SDC_FILE "MIPS-Processor.out.sdc"
 set_global_assignment -name VERILOG_FILE rtl/core/sign_extension_tb.v
 set_global_assignment -name VERILOG_FILE rtl/core/seven_seg_tb.v
 set_global_assignment -name VERILOG_FILE rtl/core/register_file_tb.v
