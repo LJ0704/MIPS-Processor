@@ -2,7 +2,7 @@
 @Description : Main control unit. Decodes opcode into datapath control signals.
 @Author : Likhita Jonnakuti
 @Date : 11/26/2026
-@Reference : Table 7.5 Main decoder truth table enhaced support (Test Book)
+@Reference : Table 7.5 Main decoder truth table enhaced support Text Book David_Harris_Sarah_Harris-Digital_Design_and_Computer_Architecture
 */
 
 module control(

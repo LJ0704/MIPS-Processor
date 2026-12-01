@@ -1,10 +1,21 @@
-//This is where all the stuff will be integrated?
+/*
+@Description : mips_processor, 
+               Top-level module of the 32-bit single-cycle MIPS processor.
+               Integrates the program counter, instruction memory, control unit,
+               ALU control, datapath, data memory, adders, and multiplexers.
+               Supports instruction execution, branching, jumping, and
+               memory-mapped I/O for switches, push button, LEDs, and HEX displays.
+@Author : Likhita Jonnakuti
+@Date : 11/19/2026
+@Reference : AI help but mostly original work
+*/ 
+
 module mips_processor (
-    input  wire        clk,
-    input  wire        reset,
-    input  wire        ce,          // processor clock enable
+    input  wire clk,
+    input  wire reset,
+    input  wire ce,          // processor clock enable
     input  wire [9:0]  sw,          // switch inputs (MMIO)
-    input  wire        btn,         // debounced button input (MMIO)
+    input  wire btn,         // debounced button input (MMIO)
     input  wire [31:0] counter,     // free-running counter (MMIO)
     output wire [9:0]  ledr,        // LED output register (MMIO)
     output wire [23:0] hex,         // seven-segment output register (MMIO)
@@ -12,12 +23,14 @@ module mips_processor (
     output wire [31:0] dbg_aluout,
     output wire [31:0] dbg_instr,
     output wire [31:0] dbg_result,
-    output wire        dbg_zero,
-    output wire        dbg_regwrite
+    output wire dbg_zero,
+    output wire dbg_regwrite
 );
 
     wire [31:0] pc, next_pc, pc_plus4, instr;
-	 wire [31:0] result;
+	wire [31:0] result;
+    wire [31:0] srca;
+    wire [31:0] srcb;
 
     wire        regwrite, regdst, alusrc, memtoreg, memwrite;
     wire        branch, branch_ne, jump;
@@ -73,6 +86,8 @@ module mips_processor (
         .aluout    (aluout),
         .writedata (writedata),
         .zero      (zero),
+        .srca       (srca),
+        .srcb       (srcb),
         .result    (result)
     );
 
@@ -101,7 +116,7 @@ module mips_processor (
         .d0(branch_pc), .d1(jump_target), .sel(jump), .y(next_pc)
     );
 	 
-	 assign dbg_pc       = pc;
+	assign dbg_pc       = pc;
     assign dbg_aluout   = aluout;
     assign dbg_instr    = instr;
     assign dbg_result   = result;

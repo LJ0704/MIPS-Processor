@@ -1,5 +1,4 @@
 /*
- * Project: ECEN 5863 - Single-Cycle MIPS Processor
 @Description : Has 2 read ports and one write port. The read port taks 5 bit address input (RD_ADD1, RD_ADD2) 
 					since it is 2^5 = 32 registers as source operands. They read the 32 bit register value 
 					onto read data output RD_OUT1 and RD_OUT2. The write port takes 5 bit address input WR_ADD, a write 

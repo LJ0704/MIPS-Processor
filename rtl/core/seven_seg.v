@@ -1,3 +1,10 @@
+/*
+@Description : This module helps in mapping the 7 segment display with the associated number
+@Author : Likhita Jonnakuti 
+@Date : 11/25/2026
+@Reference : AI help to for the digits representation on 7 segment display
+*/
+
 module seven_seg(
     input  wire [3:0] hex,
     output reg  [6:0] seg

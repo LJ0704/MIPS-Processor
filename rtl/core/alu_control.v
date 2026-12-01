@@ -3,6 +3,7 @@
 					into 3 bit ALU operation
 @Author : Likhita Jonnakuti
 @Date : 11/25/2026
+@Reference : Table 7.2 ALU decoder truth table, Text Book David_Harris_Sarah_Harris-Digital_Design_and_Computer_Architecture
 */
 
 module alu_control(

@@ -3,10 +3,9 @@
 @Author : Likhita Jonnakuti
 @Date : 11/17/2026
 @Reference : 1) https://medium.com/@LambdaMamba/building-a-mips-single-cycle-processor-in-verilog-9a3fac6321d
-				 2) Digital Design and Computer Architecture Book: https://www.academia.edu/40117228/Digital_Design_and_Computer_Architecture#outer_page_364
+			 2) Digital Design and Computer Architecture Book: https://www.academia.edu/40117228/Digital_Design_and_Computer_Architecture#outer_page_364
 */
 
-//Need to compile for errors
 module instruction_memory(
 	input wire [31:0] A,
 	output wire [31:0] RD

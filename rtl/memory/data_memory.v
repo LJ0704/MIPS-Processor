@@ -16,7 +16,7 @@
 
 @Author : Likhita Jonnakuti
 @Date : 11/17/2026
-@Reference :
+@Reference :Text Book
 */
 
 
@@ -28,7 +28,7 @@ module data_memory(
 	input  wire [31:0] A,
 	input  wire [9:0]  sw,       // switch inputs
 	input  wire        btn,      // debounced button input
-	input  wire [31:0] counter,  // free-running counter
+	input  wire [31:0] counter,  // counter
 	output wire [31:0] RD,
 	output reg  [9:0]  ledr,     // LED output register
 	output reg  [23:0] hex       // seven-segment output register
@@ -39,16 +39,24 @@ module data_memory(
 
 	wire [7:0] word = A[9:2];
 
-	// Read data from memory or the memory-mapped registers
-	assign RD = (word == 8'd64) ? {22'd0, sw}   :
-	            (word == 8'd65) ? {31'd0, btn}  :
-	            (word == 8'd66) ? counter       :
-	            memory[word];
+	// Read data from memory or the memory mapped registers
+	always @(*) begin
+        if (word == 8'd64)
+            RD = {22'd0, sw};
+        else if (word == 8'd65)
+            RD = {31'd0, btn};
+        else if (word == 8'd66)
+            RD = counter;
+        else
+            RD = memory[word];
+    end
 
 	always @ (posedge clock)
 		if (ce && WE) begin
-			if      (word == 8'd67) ledr <= WD[9:0];
-			else if (word == 8'd68) hex  <= WD[23:0];
+			if (word == 8'd67) 
+				ledr <= WD[9:0];
+			else if (word == 8'd68) 
+				hex  <= WD[23:0];
 			else if (word < 8'd64 || word > 8'd68)
 				memory[word] <= WD;
 		end

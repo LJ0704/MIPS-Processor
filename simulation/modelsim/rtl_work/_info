@@ -9,7 +9,7 @@ z2
 cModel Technology
 Z0 dC:/MIPS-Processor/simulation/modelsim
 vadder
-Z1 !s110 1795998953
+Z1 !s110 1796023059
 !i10b 1
 !s100 _lXiOdP0;<@ZACcJ4n9PM0
 IH?ihRJ]6E9`oXV?=HWoAI3
@@ -23,7 +23,7 @@ Z3 OV;L;10.5b;63
 r1
 !s85 0
 31
-Z4 !s108 1795998952.000000
+Z4 !s108 1796023059.000000
 !s107 C:/MIPS-Processor/rtl/core/adder.v|
 !s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+C:/MIPS-Processor/rtl/core|C:/MIPS-Processor/rtl/core/adder.v|
 !i113 1
@@ -31,7 +31,7 @@ Z5 o-vlog01compat -work work
 Z6 !s92 -vlog01compat -work work +incdir+C:/MIPS-Processor/rtl/core
 Z7 tCvgOpt 0
 vadder_tb
-R1
+Z8 !s110 1796023060
 !i10b 1
 !s100 czJ02:Z<86THPQm<EgQU83
 IJbn0fz9Oj>:?=IFJhm2Hl3
@@ -45,7 +45,7 @@ R3
 r1
 !s85 0
 31
-Z8 !s108 1795998953.000000
+Z9 !s108 1796023060.000000
 !s107 C:/MIPS-Processor/rtl/core/adder_tb.v|
 !s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+C:/MIPS-Processor/rtl/core|C:/MIPS-Processor/rtl/core/adder_tb.v|
 !i113 1
@@ -53,13 +53,13 @@ R5
 R6
 R7
 valu
-Z9 !s110 1795998952
+R1
 !i10b 1
 !s100 BZ1YHjcC_^DNPoE>4BTmO1
 IG<3J[<i`NzHm96KKWP6m53
 R2
 R0
-Z10 w1795638244
+w1795638244
 8C:/MIPS-Processor/rtl/core/alu.v
 FC:/MIPS-Processor/rtl/core/alu.v
 L0 18
@@ -75,10 +75,10 @@ R5
 R6
 R7
 valu_control
-!s110 1796012932
+R8
 !i10b 1
 !s100 i7c^9MLVg75UI^UGlF3A_3
-I86H_a09efdF0FXYEbdETP3
+I^de:<diAD14j[=86GGf<^0
 R2
 R0
 w1795756785
@@ -89,77 +89,37 @@ R3
 r1
 !s85 0
 31
-!s108 1796012932.000000
+R9
 !s107 C:/MIPS-Processor/rtl/core/alu_control.v|
-!s90 -reportprogress|300|C:/MIPS-Processor/rtl/core/alu_control.v|
+!s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+C:/MIPS-Processor/rtl/core|C:/MIPS-Processor/rtl/core/alu_control.v|
 !i113 1
-R7
-valu_control_tb
-!s110 1796013351
-!i10b 1
-!s100 QFB@=]5BkENNaahT>Hf9D3
-Iz_V[Ic:6?FP_3bQC46;Kd3
-R2
-R0
-w1796003545
-8C:/MIPS-Processor/rtl/core/alu_control_tb.v
-FC:/MIPS-Processor/rtl/core/alu_control_tb.v
-L0 3
-R3
-r1
-!s85 0
-31
-!s108 1796013351.000000
-!s107 C:/MIPS-Processor/rtl/core/alu_control_tb.v|
-!s90 -reportprogress|300|C:/MIPS-Processor/rtl/core/alu_control_tb.v|
-!i113 1
+R5
+R6
 R7
 vboard_top_file
-R1
+R8
 !i10b 1
-!s100 ooXi>J2hW3GYmM@UAPFoJ2
-I[4N]lj:8Kz42MH<SFeBz@1
+!s100 13Tfoi;JaWA0WXobA:W182
+IBBVeZI76M>hAQ8AI084Ea1
 R2
 R0
-w1795836452
+w1796013721
 8C:/MIPS-Processor/rtl/core/board_top_file.v
 FC:/MIPS-Processor/rtl/core/board_top_file.v
-L0 1
+Z10 L0 23
 R3
 r1
 !s85 0
 31
-R8
+R9
 !s107 C:/MIPS-Processor/rtl/core/board_top_file.v|
 !s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+C:/MIPS-Processor/rtl/core|C:/MIPS-Processor/rtl/core/board_top_file.v|
 !i113 1
 R5
 R6
 R7
-vclock_divider
-R1
-!i10b 1
-!s100 kVK5LAah[V^koLh4bc;JR3
-I<WUQ4Mo5aA?22kGMlkXgM0
-R2
-R0
-w1795835328
-8C:/MIPS-Processor/rtl/core/clock_divider.v
-FC:/MIPS-Processor/rtl/core/clock_divider.v
-L0 1
-R3
-r1
-!s85 0
-31
-R8
-!s107 C:/MIPS-Processor/rtl/core/clock_divider.v|
-!s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+C:/MIPS-Processor/rtl/core|C:/MIPS-Processor/rtl/core/clock_divider.v|
-!i113 1
-R5
-R6
-R7
 vcontrol
-R1
+R8
 !i10b 1
 !s100 D[EJZ^CXVMC?ZTeUEUDzl0
 I19H5OU;HX<FzFghBgD8ON0
@@ -173,44 +133,24 @@ R3
 r1
 !s85 0
 31
-R8
+R9
 !s107 C:/MIPS-Processor/rtl/core/control.v|
 !s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+C:/MIPS-Processor/rtl/core|C:/MIPS-Processor/rtl/core/control.v|
 !i113 1
 R5
 R6
 R7
-vcontrol_tb
-!s110 1796013683
-!i10b 1
-!s100 @c2N0a29SQIKRNU1F481j3
-IhPfL9j@jSdiHbo1H3]U4E2
-R2
-R0
-w1796003542
-8C:/MIPS-Processor/rtl/core/control_tb.v
-FC:/MIPS-Processor/rtl/core/control_tb.v
-L0 3
-R3
-r1
-!s85 0
-31
-!s108 1796013683.000000
-!s107 C:/MIPS-Processor/rtl/core/control_tb.v|
-!s90 -reportprogress|300|C:/MIPS-Processor/rtl/core/control_tb.v|
-!i113 1
-R7
 vdata_memory
-R9
+R1
 !i10b 1
-!s100 @46b3c;LeS0>zjFKUcbbT1
-IScc;h;zBS55e:gMJm@@>=0
+!s100 Bc3dG1MP=42W9[dz1U_h;3
+IGRjBPb;Ih?abS:D;MV45c3
 R2
 R0
-w1795739178
+w1796013657
 8C:/MIPS-Processor/rtl/memory/data_memory.v
 FC:/MIPS-Processor/rtl/memory/data_memory.v
-Z11 L0 12
+R10
 R3
 r1
 !s85 0
@@ -220,16 +160,16 @@ R4
 !s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+C:/MIPS-Processor/rtl/memory|C:/MIPS-Processor/rtl/memory/data_memory.v|
 !i113 1
 R5
-Z12 !s92 -vlog01compat -work work +incdir+C:/MIPS-Processor/rtl/memory
+Z11 !s92 -vlog01compat -work work +incdir+C:/MIPS-Processor/rtl/memory
 R7
 vdatapath
-R1
+R8
 !i10b 1
-!s100 5ISln`P4E^>i8i`MUlM>d0
-I<kR2?Io0kH_dZE<??;R=J2
+!s100 BV1nj1hdi^2^lB[S7aLjf2
+Ib]XBch4YThej0cRF=o5SX2
 R2
 R0
-R10
+w1796013649
 8C:/MIPS-Processor/rtl/core/datapath.v
 FC:/MIPS-Processor/rtl/core/datapath.v
 L0 20
@@ -237,7 +177,7 @@ R3
 r1
 !s85 0
 31
-R8
+R4
 !s107 C:/MIPS-Processor/rtl/core/datapath.v|
 !s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+C:/MIPS-Processor/rtl/core|C:/MIPS-Processor/rtl/core/datapath.v|
 !i113 1
@@ -245,13 +185,13 @@ R5
 R6
 R7
 vinstruction_memory
-R1
+R8
 !i10b 1
-!s100 jAYPA0=TezI9OXS:cIf8`3
-IiBA0KYSC037dgNNAhPS;O0
+!s100 929=RSLb2ViPz0gn0hNcg2
+I[;T4NB[o?0d5WeSCJklUC1
 R2
 R0
-w1794989231
+w1796013725
 8C:/MIPS-Processor/rtl/memory/instruction_memory.v
 FC:/MIPS-Processor/rtl/memory/instruction_memory.v
 L0 10
@@ -259,21 +199,21 @@ R3
 r1
 !s85 0
 31
-R8
+R9
 !s107 C:/MIPS-Processor/rtl/memory/instruction_memory.v|
 !s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+C:/MIPS-Processor/rtl/memory|C:/MIPS-Processor/rtl/memory/instruction_memory.v|
 !i113 1
 R5
-R12
+R11
 R7
 vmips_processor
-!s110 1796014271
+R1
 !i10b 1
-!s100 KzEF2RnMl>Y=0Tdb<52Ye2
-I0]YH[hhzm=FdJJ[`9TY680
+!s100 oFiXDYPU_^V?onkbhFmOW0
+I=Ra2f2bCj6Th[>8P:QLP`2
 R2
 R0
-w1796013673
+w1796022144
 8C:/MIPS-Processor/rtl/mips_processor.v
 FC:/MIPS-Processor/rtl/mips_processor.v
 L0 2
@@ -281,13 +221,15 @@ R3
 r1
 !s85 0
 31
-!s108 1796014271.000000
+R4
 !s107 C:/MIPS-Processor/rtl/mips_processor.v|
-!s90 -reportprogress|300|C:/MIPS-Processor/rtl/mips_processor.v|
+!s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+C:/MIPS-Processor/rtl|C:/MIPS-Processor/rtl/mips_processor.v|
 !i113 1
+R5
+!s92 -vlog01compat -work work +incdir+C:/MIPS-Processor/rtl
 R7
 vmips_processor_tb
-!s110 1796013868
+!s110 1796023077
 !i10b 1
 !s100 YX6HCQS_e3D@;K4QlbmA82
 IPjAbM^C`6Ij]`g3[MWeXz1
@@ -301,16 +243,16 @@ R3
 r1
 !s85 0
 31
-!s108 1796013868.000000
+!s108 1796023077.000000
 !s107 C:/MIPS-Processor/rtl/mips_processor_tb.v|
 !s90 -reportprogress|300|C:/MIPS-Processor/rtl/mips_processor_tb.v|
 !i113 1
 R7
 vmux
-!s110 1795999285
+R1
 !i10b 1
 !s100 UP1``Pom]RoL`W;29HHh_0
-IoHfakElEM^QkWzPYghEHE1
+IJd_nLfan1Vml<hY7lE7Ib0
 R2
 R0
 w1795757163
@@ -321,39 +263,21 @@ R3
 r1
 !s85 0
 31
-!s108 1795999285.000000
+R4
 !s107 C:/MIPS-Processor/rtl/core/mux.v|
-!s90 -reportprogress|300|C:/MIPS-Processor/rtl/core/mux.v|
+!s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+C:/MIPS-Processor/rtl/core|C:/MIPS-Processor/rtl/core/mux.v|
 !i113 1
-R7
-vmux_tb
-!s110 1795999293
-!i10b 1
-!s100 mQ3O;S^MizRfa:G0liQHT2
-I>_n3i9lJmEjPZ8JW:g4VV2
-R2
-R0
-w1795996641
-8C:/MIPS-Processor/rtl/core/mux_tb.v
-FC:/MIPS-Processor/rtl/core/mux_tb.v
-L0 3
-R3
-r1
-!s85 0
-31
-!s108 1795999293.000000
-!s107 C:/MIPS-Processor/rtl/core/mux_tb.v|
-!s90 -reportprogress|300|C:/MIPS-Processor/rtl/core/mux_tb.v|
-!i113 1
+R5
+R6
 R7
 vprogram_counter
-R9
+R1
 !i10b 1
-!s100 F=DQFmR1QgldnVP_e?Qa10
-IfdAhJMJo8AJe[Qj^fHXWE1
+!s100 YeU>PPH<zRRjizNVB`L=c1
+Id=8kD:g6[QJFCA`>ZjBeU1
 R2
 R0
-w1795739145
+w1796013631
 8C:/MIPS-Processor/rtl/core/pc.v
 FC:/MIPS-Processor/rtl/core/pc.v
 L0 8
@@ -369,16 +293,16 @@ R5
 R6
 R7
 vregister_file
-R9
+R1
 !i10b 1
-!s100 ZZ8;A:kLao3n3gek7VlaG2
-Imea=Wf^n:87lTLnXJ3_V23
+!s100 WYVzOWC^AIgQ1_C6MK>cU3
+IY6=QJXUg07BGG=nhC98c73
 R2
 R0
-R10
+w1796013638
 8C:/MIPS-Processor/rtl/core/register_file.v
 FC:/MIPS-Processor/rtl/core/register_file.v
-R11
+L0 12
 R3
 r1
 !s85 0
@@ -391,7 +315,7 @@ R5
 R6
 R7
 vseven_seg
-R9
+R1
 !i10b 1
 !s100 2^3l136?]C9][oF4MI:ji1
 IHV1Lo<8<I@PCQW8L3C9Yb1
@@ -408,6 +332,28 @@ r1
 R4
 !s107 C:/MIPS-Processor/rtl/core/seven_seg.v|
 !s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+C:/MIPS-Processor/rtl/core|C:/MIPS-Processor/rtl/core/seven_seg.v|
+!i113 1
+R5
+R6
+R7
+vstep_control
+R8
+!i10b 1
+!s100 ZkPjIIDz8Cm[BI<_PY?;90
+Ik1f=n8^jHfHKM_=dPl^;Z2
+R2
+R0
+w1796013808
+8C:/MIPS-Processor/rtl/core/step_control.v
+FC:/MIPS-Processor/rtl/core/step_control.v
+L0 17
+R3
+r1
+!s85 0
+31
+R9
+!s107 C:/MIPS-Processor/rtl/core/step_control.v|
+!s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+C:/MIPS-Processor/rtl/core|C:/MIPS-Processor/rtl/core/step_control.v|
 !i113 1
 R5
 R6
