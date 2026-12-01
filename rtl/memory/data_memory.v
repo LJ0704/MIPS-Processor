@@ -29,7 +29,7 @@ module data_memory(
 	input  wire [9:0]  sw,       // switch inputs
 	input  wire        btn,      // debounced button input
 	input  wire [31:0] counter,  // counter
-	output wire [31:0] RD,
+	output reg [31:0] RD,
 	output reg  [9:0]  ledr,     // LED output register
 	output reg  [23:0] hex       // seven-segment output register
 );

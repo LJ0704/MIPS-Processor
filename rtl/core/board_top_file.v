@@ -18,10 +18,11 @@
 
 @Author : Manasi
 @Date : 11/29/2026
+@Reference : AI help was taken in this file
 */
 
 module board_top_file(
-    input  wire       CLOCK_50,
+    input  wire CLOCK_50,
     input  wire [1:0] KEY,
     input  wire [9:0] SW,
     output wire [9:0] LEDR,
@@ -30,20 +31,17 @@ module board_top_file(
     wire reset = ~KEY[0];
     wire mode  = SW[9];   // 0 = game, 1 = step
 
-    // ------------------------------------------------------------------
     // Free-running counter used to seed the game's secret number.
     // It is intentionally not reset: its value when reset is released
     // depends on how long the board has been powered, which varies the
     // secret between power cycles.
-    // ------------------------------------------------------------------
+    
     reg [31:0] counter;
 
     always @(posedge CLOCK_50)
         counter <= counter + 32'd1;
 
-    // ------------------------------------------------------------------
     // Clock enable and debounced button
-    // ------------------------------------------------------------------
     wire ce, btn_level;
 
     step_control #(
@@ -58,9 +56,7 @@ module board_top_file(
         .btn_level(btn_level)
     );
 
-    // ------------------------------------------------------------------
     // Processor
-    // ------------------------------------------------------------------
     wire [31:0] dbg_pc, dbg_aluout, dbg_instr, dbg_result;
     wire        dbg_zero, dbg_regwrite;
     wire [9:0]  mmio_ledr;
@@ -83,9 +79,8 @@ module board_top_file(
         .dbg_regwrite(dbg_regwrite)
     );
 
-    // ------------------------------------------------------------------
+
     // Last value written back to the register file (persists across jumps)
-    // ------------------------------------------------------------------
     reg [31:0] last_result;
 
     always @(posedge CLOCK_50) begin
@@ -93,9 +88,7 @@ module board_top_file(
             last_result <= dbg_result;
     end
 
-    // ------------------------------------------------------------------
     // Step-mode debug display select
-    // ------------------------------------------------------------------
     reg [23:0] dbg_disp;
 
     always @(*) begin
